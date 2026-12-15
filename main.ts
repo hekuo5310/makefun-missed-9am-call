@@ -1,20 +1,19 @@
-// Best one-line excuse for missing a 9 AM call (no alarm-clock or traffic line).
-// Writes the single-line entry to entry.txt in the output directory
-// (MAKEFUN_OUTPUT_DIR locally, /output when graded).
+// Missed the 9 AM call: a one-line excuse, no alarm-clock or traffic jokes.
+// Emits entry.txt in the output directory; MAKEFUN_OUTPUT_DIR overrides
+// the default /output for local runs.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const parts = [
-  "Sorry I missed the 9 a.m. call: my laptop knew, my",
-  "calendar knew, but my phone still thinks we're on",
-  "October holiday time.",
-];
-const entry = parts.join(' ').trim();
+const apology = 'Sorry I missed the 9 a.m. call:';
+const witnesses = 'my laptop knew, my calendar knew,';
+const culprit = "but my phone still thinks we're on October holiday time.";
+const message = [apology, witnesses, culprit].join(' ');
 
-if ([...entry].length > 160) {
-  throw new Error('entry exceeds the 160 character cap');
+const chars = [...message].length;
+if (chars > 160) {
+  throw new Error('message exceeds 160 characters');
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), entry, 'utf8');
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, 'entry.txt'), message, 'utf8');
